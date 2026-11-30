@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation'
-import MoneyPage from '@/components/money-page'
+import CityPage from '@/components/city-page'
+import { MoneyLead } from '@/components/legacy-lead'
 import { courtMarriageSlugs, getCourtMarriagePage } from '@/lib/service-pages'
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return courtMarriageSlugs.map(city => ({ city }))
@@ -18,5 +21,5 @@ export default async function CourtMarriageCityPage({ params }) {
   const { city } = await params
   const page = getCourtMarriagePage(city)
   if (!page) notFound()
-  return <MoneyPage page={page} />
+  return <CityPage page={page} lead={page.keep ? <MoneyLead online={false} place={page.placeData} /> : null} />
 }

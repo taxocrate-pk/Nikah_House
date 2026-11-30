@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation'
-import OnlineMarriagePage from '@/components/online-marriage-page'
+import CityPage from '@/components/city-page'
+import { MarriageLead } from '@/components/legacy-lead'
 import { getOnlineMarriagePage, onlineMarriageSlugs } from '@/lib/service-pages'
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return onlineMarriageSlugs.map(location => ({ location }))
@@ -23,5 +26,5 @@ export default async function OnlineMarriageLocationPage({ params }) {
   const { location } = await params
   const page = getOnlineMarriagePage(location)
   if (!page) notFound()
-  return <OnlineMarriagePage page={page} />
+  return <CityPage page={page} lead={page.keep ? <MarriageLead place={page.placeData} /> : null} />
 }
