@@ -126,7 +126,7 @@ export function Header() {
               </div>
             </details>
             <Link href="/nikah" onClick={() => setOpen(false)}>Nikah Guide</Link>
-            <Link href="/nikah-nama" onClick={() => setOpen(false)}>Nikah Nama Explained</Link>
+            <Link href="/nikah/marriage-contract" onClick={() => setOpen(false)}>Marriage Contract Explained</Link>
             <Link href="/blog" onClick={() => setOpen(false)}>Blog</Link>
             <Link href="/about" onClick={() => setOpen(false)}>About</Link>
             <Link href="/contact" onClick={() => setOpen(false)}>Contact Us</Link>
@@ -143,7 +143,7 @@ export function Footer() {
     <footer className="bg-[#101d2a] px-6 py-14 text-white lg:px-10">
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
         <div><Logo /><p className="mt-6 max-w-xs text-sm leading-7 text-white/55">Professional Nikah, Online Nikah, Online Marriage and marriage-documentation services for couples in Pakistan and overseas.</p></div>
-        <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Services</h3><div className="mt-5 flex flex-col gap-3 text-sm text-white/60"><Link href="/online-nikah/pakistan">Online Nikah</Link><Link href="/online-marriage/karachi">Online Marriage</Link><Link href="/court-marriage/karachi">Court Marriage</Link><Link href="/#services">All Services</Link><Link href="/nikah">Nikah Guide</Link><Link href="/nikah-nama">Nikah Nama Explained</Link><Link href="/nikah/simple-nikah-mosque">Simple Nikah</Link></div></div>
+        <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Services</h3><div className="mt-5 flex flex-col gap-3 text-sm text-white/60"><Link href="/online-nikah/pakistan">Online Nikah</Link><Link href="/online-marriage/karachi">Online Marriage</Link><Link href="/court-marriage/karachi">Court Marriage</Link><Link href="/#services">All Services</Link><Link href="/nikah">Nikah Guide</Link><Link href="/nikah/marriage-contract">Marriage Contract Explained</Link><Link href="/nikah/simple-nikah-mosque">Simple Nikah</Link></div></div>
         <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Court Marriage Cities</h3><div className="mt-5 flex flex-col gap-3 text-sm text-white/60">{courtMarriageCities.map(([city, href]) => <Link key={href} href={href}>{city}</Link>)}</div></div>
         <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Important To Know</h3><p className="mt-5 text-sm leading-7 text-white/55">Islamic Nikah, civil registration and overseas recognition are distinct matters. Requirements vary by jurisdiction and circumstances. This website is not a substitute for case-specific legal advice.</p></div>
       </div>

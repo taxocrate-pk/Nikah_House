@@ -77,9 +77,9 @@ function Credits({ page }) {
 // Links from every city page into the Nikah topic hub.
 const GUIDES = [
   ['Nikah in Islam: complete guide', '/nikah'],
-  ['Nikah Nama explained clause by clause', '/nikah-nama'],
-  ['NADRA Nikah Nama: the computerised record', '/nikah-nama/nadra-nikah-nama'],
-  ['Nikah Registrar and Nikah Khawan', '/nikah/nikah-registrar-nikah-khawan'],
+  ['Marriage contract: clauses explained', '/nikah/marriage-contract'],
+  ['From Nikah to official record', '/nikah/marriage-contract/official-record'],
+  ['Nikah Registrar: role and licensing', '/nikah/nikah-registrar'],
   ['Nikah on phone and virtual Nikah', '/nikah/nikah-on-phone-virtual-nikah'],
   ['Simple Nikah and Nikah in a mosque', '/nikah/simple-nikah-mosque'],
 ]
