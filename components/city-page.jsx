@@ -78,7 +78,7 @@ function Credits({ page }) {
 const GUIDES = [
   ['Nikah in Islam: complete guide', '/nikah'],
   ['Nikah Nama explained clause by clause', '/nikah-nama'],
-  ['NADRA Nikah Nama and certificate', '/nikah-nama/nadra-nikah-nama'],
+  ['NADRA Nikah Nama: the computerised record', '/nikah-nama/nadra-nikah-nama'],
   ['Nikah Registrar and Nikah Khawan', '/nikah/nikah-registrar-nikah-khawan'],
   ['Nikah on phone and virtual Nikah', '/nikah/nikah-on-phone-virtual-nikah'],
   ['Simple Nikah and Nikah in a mosque', '/nikah/simple-nikah-mosque'],
