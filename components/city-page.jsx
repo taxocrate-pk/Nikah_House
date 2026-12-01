@@ -7,14 +7,15 @@ import { pageImage } from '@/lib/page-images'
 import { LAWYERS, SITE } from '@/lib/site'
 
 // Inline markup: [anchor](/internal-path) becomes a Next.js link; everything else is plain text.
-function Rich({ text }) {
+export function Rich({ text }) {
   const parts = []
   const re = /\[([^\]]+)\]\(([^)]+)\)/g
   let last = 0
   let m
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index))
-    parts.push(<Link key={m.index} href={m[2]} className="font-medium text-[#8b692f] underline decoration-[#d7b878] underline-offset-4 hover:text-[#142435]">{m[1]}</Link>)
+    const cls = 'font-medium text-[#8b692f] underline decoration-[#d7b878] underline-offset-4 hover:text-[#142435]'
+    parts.push(/^https?:/.test(m[2]) ? <a key={m.index} href={m[2]} target="_blank" rel="noopener noreferrer" className={cls}>{m[1]}</a> : <Link key={m.index} href={m[2]} className={cls}>{m[1]}</Link>)
     last = m.index + m[0].length
   }
   if (last < text.length) parts.push(text.slice(last))
@@ -57,20 +58,33 @@ function Summary({ s }) {
   return <section className="px-6 pt-14 lg:px-10"><div className="mx-auto max-w-7xl"><p className={kicker}>{s.k || 'Executive summary'}</p><div className="mt-5 grid gap-px overflow-hidden rounded-2xl bg-[#d7d0c4] md:grid-cols-3">{s.items.map(([l, v]) => <div key={l} className="bg-[#f7f3ec] p-6"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ad8750]">{l}</p><p className="mt-3 leading-7 text-[#5d6263]">{v}</p></div>)}</div></div></section>
 }
 
-const RENDER = { prose: Prose, note: Note, qa: QA, table: Table, areas: Areas, steps: Steps, list: List, summary: Summary }
+export const RENDER = { prose: Prose, note: Note, qa: QA, table: Table, areas: Areas, steps: Steps, list: List, summary: Summary }
 
-function LawyerBlock({ team, city }) {
+export function LawyerBlock({ team, city, label }) {
   const people = team.map(k => LAWYERS[k])
-  return <section data-boilerplate className="px-6 py-14 lg:px-10"><div className="mx-auto max-w-5xl rounded-2xl border border-[#d7d0c4] bg-white p-6 md:p-8"><p className={kicker}>Advocates who handle {city} matters</p><div className={`mt-6 grid gap-6 ${people.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>{people.map(p => <figure key={p.name} className="text-center"><Image src={p.photo} alt={`${p.name}, ${p.short}, ${p.city}`} width={400} height={476} loading="lazy" sizes="(max-width: 640px) 45vw, 260px" className="mx-auto h-auto w-full max-w-[220px] rounded-xl bg-[#f7f3ec] object-cover" /><figcaption className="mt-3 text-sm leading-5"><span className="block font-semibold text-[#142435]">{p.name}</span><span className="text-[#5d6263]">{p.short}</span></figcaption></figure>)}</div></div></section>
+  return <section data-boilerplate className="px-6 py-14 lg:px-10"><div className="mx-auto max-w-5xl rounded-2xl border border-[#d7d0c4] bg-white p-6 md:p-8"><p className={kicker}>{label || `Advocates who handle ${city} matters`}</p><div className={`mt-6 grid gap-6 ${people.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>{people.map(p => <figure key={p.name} className="text-center"><Image src={p.photo} alt={`${p.name}, ${p.short}, ${p.city}`} width={400} height={476} loading="lazy" sizes="(max-width: 640px) 45vw, 260px" className="mx-auto h-auto w-full max-w-[220px] rounded-xl bg-[#f7f3ec] object-cover" /><figcaption className="mt-3 text-sm leading-5"><span className="block font-semibold text-[#142435]">{p.name}</span><span className="text-[#5d6263]">{p.short}</span></figcaption></figure>)}</div></div></section>
 }
 
-function Faqs({ faqs, h }) {
+export function Faqs({ faqs, h }) {
   return <section className="px-6 py-16 lg:px-10"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr]"><div><p className={kicker}>Questions clients ask</p><h2 className={h2c}>{h}</h2></div><div className="divide-y divide-[#d7d0c4] border-y border-[#d7d0c4]">{faqs.map(([q, a]) => <details key={q} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg"><span>{q}</span><ChevronDown className="size-5 shrink-0 text-[#ad8750] transition group-open:rotate-180" /></summary><p className="max-w-3xl pt-4 pr-8 leading-7 text-[#666b69]">{a}</p></details>)}</div></div></section>
 }
 
 function Credits({ page }) {
   const r = LAWYERS[page.reviewer]
   return <section data-boilerplate className="px-6 pb-16 lg:px-10"><div className="mx-auto max-w-5xl border-t border-[#d7d0c4] pt-8 text-sm leading-7 text-[#5d6263]"><p className="font-semibold text-[#142435]">Official sources</p><ul className="mt-2 list-disc pl-5">{page.official.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="text-[#8b692f] underline">{label}</a></li>)}</ul><p className="mt-6">Reviewed by <strong className="text-[#142435]">{r.name}</strong>, {r.title} · Published by {SITE.name} · Last updated <time dateTime={SITE.updatedISO}>{SITE.updated}</time></p><p className="mt-1">{SITE.name} is a nationwide online Nikah and marriage-documentation service. WhatsApp: <WhatsAppLink className="text-[#8b692f] underline">{SITE.whatsappDisplay}</WhatsAppLink>. General information only, not advice on your particular case.</p></div></section>
+}
+
+// Links from every city page into the Nikah topic hub.
+const GUIDES = [
+  ['Nikah in Islam: complete guide', '/nikah'],
+  ['Nikah Nama explained clause by clause', '/nikah-nama'],
+  ['NADRA Nikah Nama and certificate', '/nikah-nama/nadra-nikah-nama'],
+  ['Nikah Registrar and Nikah Khawan', '/nikah/nikah-registrar-nikah-khawan'],
+  ['Nikah on phone and virtual Nikah', '/nikah/nikah-on-phone-virtual-nikah'],
+  ['Simple Nikah and Nikah in a mosque', '/nikah/simple-nikah-mosque'],
+]
+function GuideLinks() {
+  return <section data-boilerplate className="px-6 pb-10 lg:px-10"><div className="mx-auto max-w-5xl rounded-2xl bg-[#f7f3ec] p-6 md:p-8"><p className={kicker}>Nikah guides</p><ul className="mt-4 grid gap-2 sm:grid-cols-2">{GUIDES.map(([t, h]) => <li key={h}><Link href={h} className="text-[15px] text-[#8b692f] underline decoration-[#d7b878] underline-offset-4 hover:text-[#142435]">{t}</Link></li>)}</ul></div></section>
 }
 
 export default function CityPage({ page, lead }) {
@@ -117,6 +131,8 @@ export default function CityPage({ page, lead }) {
         <Faqs faqs={page.faqs} h={page.faqHeading} />
 
         <section data-boilerplate className="bg-[#d7b878] px-6 py-16 lg:px-10"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center"><p className="max-w-3xl font-serif text-3xl leading-tight md:text-4xl">{page.ctaLine}</p><WhatsAppLink className="inline-flex shrink-0 items-center rounded-full bg-[#142435] px-6 py-4 font-semibold text-white transition hover:bg-[#20364a]">WhatsApp: Contact Nikah House <ArrowRight className="ml-2 size-4" /></WhatsAppLink></div></section>
+
+        <GuideLinks />
 
         <Credits page={page} />
       </main>
