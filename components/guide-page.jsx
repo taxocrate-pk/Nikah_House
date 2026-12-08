@@ -6,6 +6,7 @@ import WhatsAppLink from '@/components/whatsapp-link'
 import { Faqs, LawyerBlock, RENDER } from '@/components/city-page'
 import { SITE } from '@/lib/site'
 import { HUB_REVIEWER, HUB_UPDATED, HUB_UPDATED_ISO, hubPage } from '@/lib/nikah-hub'
+import { round3H2 } from './city-page';
 
 const kicker = 'text-xs font-semibold uppercase tracking-[0.24em] text-[#ad8750]'
 
@@ -41,6 +42,7 @@ export default function GuidePage({ page }) {
             <div className="max-w-4xl text-white">
               <p className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b878]">{page.eyebrow}</p>
               <h1 className="font-serif text-4xl leading-[1.06] tracking-tight md:text-6xl">{page.h1}</h1>
+<h2 className="mt-4 font-serif text-2xl text-white md:text-3xl">{round3H2(page.h1)}</h2>
               <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">{page.intro}</p>
               <p className="mt-6 text-sm text-white/55">Legal review: {HUB_REVIEWER.name}, {HUB_REVIEWER.title} · Updated <time dateTime={HUB_UPDATED_ISO}>{HUB_UPDATED}</time></p>
               <WhatsAppLink className="mt-8 inline-flex items-center rounded-full bg-[#d7b878] px-6 py-3.5 font-semibold text-[#142435] transition hover:bg-[#e8cf99]">{page.cta || 'WhatsApp: Ask About Your Nikah'} <ArrowRight className="ml-2 size-4" /></WhatsAppLink>
