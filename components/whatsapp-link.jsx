@@ -3,8 +3,8 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-export const WHATSAPP_NUMBER = '923161119655'
-export const WHATSAPP_DISPLAY = '+92 316 111 9655'
+export const WHATSAPP_NUMBER = '923331127830'
+export const WHATSAPP_DISPLAY = '+92 333 112 7830'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 
 function pageLabel(pathname) {

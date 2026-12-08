@@ -67,6 +67,7 @@ export function Header() {
     <header className="absolute inset-x-0 top-0 z-50">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
         <Logo />
+        <a href="https://wa.me/923331127830" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#d7b878] lg:hidden">WhatsApp</a>
         <nav className="hidden items-center gap-8 text-sm text-white/75 lg:flex" aria-label="Main navigation">
           <Link href="/" className="transition hover:text-white">Home</Link>
           <div className="group/services relative py-2">
@@ -140,7 +141,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#101d2a] px-6 py-14 text-white lg:px-10">
+    <footer className="bg-[#101d2a] px-6 py-14 text-white lg:px-10"><div className="mx-auto mb-10 max-w-7xl text-sm"><a href="https://wa.me/923331127830" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#d7b878] hover:text-white">WhatsApp +92 333 112 7830</a></div>
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
         <div><Logo /><p className="mt-6 max-w-xs text-sm leading-7 text-white/55">Professional Nikah, Online Nikah, Online Marriage and marriage-documentation services for couples in Pakistan and overseas.</p></div>
         <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Services</h3><div className="mt-5 flex flex-col gap-3 text-sm text-white/60"><Link href="/online-nikah/pakistan">Online Nikah</Link><Link href="/online-marriage/karachi">Online Marriage</Link><Link href="/court-marriage/karachi">Court Marriage</Link><Link href="/#services">All Services</Link><Link href="/nikah">Nikah Guide</Link><Link href="/nikah/marriage-contract">Marriage Contract Explained</Link><Link href="/nikah/simple-nikah-mosque">Simple Nikah</Link></div></div>
