@@ -1,25 +1,13 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER, WHATSAPP_URL, whatsappHref } from '@/lib/whatsapp'
 
-export const WHATSAPP_NUMBER = '923331127830'
-export const WHATSAPP_DISPLAY = '+92 333 112 7830'
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
+export { WHATSAPP_DISPLAY, WHATSAPP_NUMBER, WHATSAPP_URL }
 
-function pageLabel(pathname) {
-  if (!pathname || pathname === '/') return 'Home page'
-  const words = pathname.split('/').filter(Boolean).map((s) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()))
-  return words.join(' – ') + ' page'
-}
-
-// WhatsApp link that tells the office which Nikah House page the enquiry came from.
+// The only way a WhatsApp link is written on this site. The pre-filled message names the service and
+// city of the current page and carries its full URL (see lib/whatsapp.js).
 export default function WhatsAppLink({ children, className, ...rest }) {
-  const pathname = usePathname()
-  const [title, setTitle] = useState('')
-  useEffect(() => { setTitle((document.title || '').split('|')[0].trim()) }, [pathname])
-  const label = pageLabel(pathname)
-  const text = `Assalam o Alaikum, I am interested in your service at Nikah House – ${label}${title ? ` (${title})` : ''}: https://www.nikahhouse.com${pathname || '/'}`
-  const href = `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
+  const href = whatsappHref(usePathname())
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>{children}</a>
 }
