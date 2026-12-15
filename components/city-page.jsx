@@ -143,8 +143,8 @@ export default function CityPage({ page, lead }) {
               <p className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b878]">{page.eyebrow}</p>
               <h1 className="font-serif text-5xl leading-[1.04] tracking-tight md:text-7xl">{page.heading}</h1>
               <h2 className="mt-4 font-serif text-2xl text-white md:text-3xl">{round3H2(page.heading)}</h2>
-              {page.remote && <p className="mt-4 max-w-3xl text-sm text-white/80"><span className="font-semibold text-[#d7b878]">Handled online for {page.place}:</span> we have no office in {page.place}. Meetings at our offices in Karachi, Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad are by appointment, please WhatsApp first.</p>}
-              {!page.remote && round3Office(page.heading) && <p className="mt-4 max-w-3xl text-sm text-white/80"><span className="font-semibold text-[#d7b878]">{round3Office(page.heading).city} office:</span> {round3Office(page.heading).address}. Meetings by appointment, please WhatsApp first.</p>}
+              {page.remote && <p className="mt-4 max-w-3xl text-sm text-white/80"><span className="font-semibold text-[#d7b878]">Handled online for {page.place}:</span> we have no office in {page.place}. Our offices are in Karachi, Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad. Visits are by appointment only; please book on WhatsApp first.</p>}
+              {!page.remote && round3Office(page.heading) && <p className="mt-4 max-w-3xl text-sm text-white/80"><span className="font-semibold text-[#d7b878]">{round3Office(page.heading).city} office:</span> {round3Office(page.heading).address}. Visits are by appointment only; please book on WhatsApp first.</p>}
               <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">{page.intro}</p>
               <WhatsAppLink className="mt-9 inline-flex items-center rounded-full bg-[#d7b878] px-6 py-3.5 font-semibold text-[#142435] transition hover:bg-[#e8cf99]">{page.cta} <ArrowRight className="ml-2 size-4" /></WhatsAppLink>
             </div>
