@@ -5,6 +5,7 @@ import { Footer, Header } from './site-shell'
 import WhatsAppLink from '@/components/whatsapp-link'
 import { pageImage } from '@/lib/page-images'
 import { LAWYERS, SITE } from '@/lib/site'
+import { onlineMarriageLocations } from '@/lib/places'
 
 const R3_OFFICES = [
   ['Karachi', 'Munir Mobile Mall, Block 17, Gulistan-e-Johar, Karachi'],
@@ -88,7 +89,17 @@ export function Faqs({ faqs, h }) {
 
 function Credits({ page }) {
   const r = LAWYERS[page.reviewer]
-  return <section data-boilerplate className="px-6 pb-16 lg:px-10"><div className="mx-auto max-w-5xl border-t border-[#d7d0c4] pt-8 text-sm leading-7 text-[#5d6263]"><p className="font-semibold text-[#142435]">Official sources</p><ul className="mt-2 list-disc pl-5">{page.official.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="text-[#8b692f] underline">{label}</a></li>)}</ul><p className="mt-6">Reviewed by <strong className="text-[#142435]">{r.name}</strong>, {r.title} · Published by {SITE.name} · Last updated <time dateTime={SITE.updatedISO}>{SITE.updated}</time></p><p className="mt-1">{SITE.name} is a nationwide online Nikah and marriage-documentation service. WhatsApp: <WhatsAppLink className="text-[#8b692f] underline">{SITE.whatsappDisplay}</WhatsAppLink>. General information only, not advice on your particular case.</p></div></section>
+  return <section data-boilerplate className="px-6 pb-16 lg:px-10"><div className="mx-auto max-w-5xl border-t border-[#d7d0c4] pt-8 text-sm leading-7 text-[#5d6263]"><p className="font-semibold text-[#142435]">Official sources</p><ul className="mt-2 list-disc pl-5">{page.official.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="text-[#8b692f] underline">{label}</a></li>)}</ul><p className="mt-6">Reviewed by <strong className="text-[#142435]">{r.name}</strong>, {r.title} · Published by {SITE.name} · Last updated <time dateTime={page.updatedISO || SITE.updatedISO}>{page.updated || SITE.updated}</time></p><p className="mt-1">{SITE.name} is a nationwide online Nikah and marriage-documentation service. WhatsApp: <WhatsAppLink className="text-[#8b692f] underline">{SITE.whatsappDisplay}</WhatsAppLink>. General information only, not advice on your particular case.</p></div></section>
+}
+
+// Links between Online Marriage city pages (same province first, then the other provinces).
+function NearbyCities({ page }) {
+  const here = onlineMarriageLocations[page.slug]
+  if (!here) return null
+  const mine = Object.entries(onlineMarriageLocations).filter(([k, v]) => k !== page.slug && v.province === here.province)
+  const other = Object.entries(onlineMarriageLocations).filter(([, v]) => v.province !== here.province)
+  const chip = ([k, v]) => <li key={k}><Link href={`/online-marriage/${k}`} className="text-[15px] text-[#8b692f] underline decoration-[#d7b878] underline-offset-4 hover:text-[#142435]">Online Marriage in {v.name}</Link></li>
+  return <section data-boilerplate className="px-6 pb-10 lg:px-10"><div className="mx-auto max-w-5xl rounded-2xl bg-[#f7f3ec] p-6 md:p-8"><h2 className="font-serif text-2xl leading-tight md:text-3xl">Online Marriage in Other Cities</h2>{mine.length > 0 && <><h3 className="mt-5 text-sm font-semibold uppercase tracking-[0.16em] text-[#ad8750]">More in {here.province}</h3><ul className="mt-3 grid gap-2 sm:grid-cols-2">{mine.map(chip)}</ul></>}<h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.16em] text-[#ad8750]">Other Provinces</h3><ul className="mt-3 grid gap-2 sm:grid-cols-2">{other.map(chip)}</ul></div></section>
 }
 
 // Links from every city page into the Nikah topic hub.
@@ -112,7 +123,7 @@ export default function CityPage({ page, lead }) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url },
-      { '@type': 'WebPage', name: page.title, description: page.description, url, dateModified: SITE.updatedISO, reviewedBy: { '@type': 'Person', name: r.name, jobTitle: r.title }, publisher: { '@id': `${SITE.url}/#org` } },
+      { '@type': 'WebPage', name: page.title, description: page.description, url, dateModified: page.updatedISO || SITE.updatedISO, reviewedBy: { '@type': 'Person', name: r.name, jobTitle: r.title }, publisher: { '@id': `${SITE.url}/#org` } },
       { '@type': page.schemaType, name: page.subject, serviceType: page.serviceType, areaServed: page.areaServed, provider: { '@id': `${SITE.url}/#org` }, description: page.description },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url }, { '@type': 'ListItem', position: 2, name: page.subject, item: url }] },
       { '@type': 'FAQPage', mainEntity: page.faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
@@ -132,7 +143,8 @@ export default function CityPage({ page, lead }) {
               <p className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b878]">{page.eyebrow}</p>
               <h1 className="font-serif text-5xl leading-[1.04] tracking-tight md:text-7xl">{page.heading}</h1>
               <h2 className="mt-4 font-serif text-2xl text-white md:text-3xl">{round3H2(page.heading)}</h2>
-              {round3Office(page.heading) && <p className="mt-4 max-w-3xl text-sm text-white/80"><span className="font-semibold text-[#d7b878]">{round3Office(page.heading).city} office:</span> {round3Office(page.heading).address}. Meetings by appointment, please WhatsApp first.</p>}
+              {page.remote && <p className="mt-4 max-w-3xl text-sm text-white/80"><span className="font-semibold text-[#d7b878]">Handled online for {page.place}:</span> we have no office in {page.place}. Meetings at our offices in Karachi, Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad are by appointment, please WhatsApp first.</p>}
+              {!page.remote && round3Office(page.heading) && <p className="mt-4 max-w-3xl text-sm text-white/80"><span className="font-semibold text-[#d7b878]">{round3Office(page.heading).city} office:</span> {round3Office(page.heading).address}. Meetings by appointment, please WhatsApp first.</p>}
               <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">{page.intro}</p>
               <WhatsAppLink className="mt-9 inline-flex items-center rounded-full bg-[#d7b878] px-6 py-3.5 font-semibold text-[#142435] transition hover:bg-[#e8cf99]">{page.cta} <ArrowRight className="ml-2 size-4" /></WhatsAppLink>
             </div>
@@ -145,11 +157,13 @@ export default function CityPage({ page, lead }) {
 
         {page.sections.map((s, i) => { const C = RENDER[s.t]; return <C key={i} s={s} /> })}
 
-        <LawyerBlock team={page.team} city={page.place} />
+        <LawyerBlock team={page.team} city={page.place} label={page.lawyerLabel} />
 
         <Faqs faqs={page.faqs} h={page.faqHeading} />
 
         <section data-boilerplate className="bg-[#d7b878] px-6 py-16 lg:px-10"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center"><p className="max-w-3xl font-serif text-3xl leading-tight md:text-4xl">{page.ctaLine}</p><WhatsAppLink className="inline-flex shrink-0 items-center rounded-full bg-[#142435] px-6 py-4 font-semibold text-white transition hover:bg-[#20364a]">WhatsApp: Contact Nikah House <ArrowRight className="ml-2 size-4" /></WhatsAppLink></div></section>
+
+        {page.type === 'online-marriage' && <NearbyCities page={page} />}
 
         <GuideLinks />
 

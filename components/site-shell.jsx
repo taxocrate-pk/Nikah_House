@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
+import WhatsAppLink from '@/components/whatsapp-link'
+import { onlineMarriageLocations as onlineMarriagePlaces } from '@/lib/places'
 
 const nikahHouseLogo = '/images/brand/nikah-house-logo.webp'
 
@@ -31,14 +33,9 @@ const courtMarriageCities = [
   ['Hyderabad', '/court-marriage/hyderabad'],
 ]
 
-const onlineMarriageLocations = [
-  ['Karachi', '/online-marriage/karachi'],
-  ['Lahore', '/online-marriage/lahore'],
-  ['Islamabad', '/online-marriage/islamabad'],
-  ['Rawalpindi', '/online-marriage/rawalpindi'],
-  ['Faisalabad', '/online-marriage/faisalabad'],
-  ['Hyderabad', '/online-marriage/hyderabad'],
-]
+const onlineMarriageLocations = Object.entries(onlineMarriagePlaces).map(([slug, place]) => [place.name, `/online-marriage/${slug}`])
+
+const marriageByProvince = ['Punjab', 'Sindh', 'Khyber Pakhtunkhwa', 'Balochistan', 'Islamabad Capital Territory'].map(province => [province, Object.entries(onlineMarriagePlaces).filter(([, p]) => p.province === province).map(([slug, p]) => [p.name, `/online-marriage/${slug}`])])
 
 const serviceMenu = [
   ['Court Marriage', '/court-marriage/karachi', courtMarriageCities],
@@ -67,7 +64,7 @@ export function Header() {
     <header className="absolute inset-x-0 top-0 z-50">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
         <Logo />
-        <a href="https://wa.me/923331127830" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#d7b878] lg:hidden">WhatsApp</a>
+        <WhatsAppLink className="text-sm font-semibold text-[#d7b878] lg:hidden">WhatsApp</WhatsAppLink>
         <nav className="hidden items-center gap-8 text-sm text-white/75 lg:flex" aria-label="Main navigation">
           <Link href="/" className="transition hover:text-white">Home</Link>
           <div className="group/services relative py-2">
@@ -141,13 +138,14 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#101d2a] px-6 py-14 text-white lg:px-10"><div className="mx-auto mb-10 max-w-7xl text-sm"><a href="https://wa.me/923331127830" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#d7b878] hover:text-white">WhatsApp +92 333 112 7830</a></div>
+    <footer className="bg-[#101d2a] px-6 py-14 text-white lg:px-10"><div className="mx-auto mb-10 max-w-7xl text-sm"><WhatsAppLink className="font-semibold text-[#d7b878] hover:text-white">WhatsApp +92 333 112 7830</WhatsAppLink></div>
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
         <div><Logo /><p className="mt-6 max-w-xs text-sm leading-7 text-white/55">Professional Nikah, Online Nikah, Online Marriage and marriage-documentation services for couples in Pakistan and overseas.</p></div>
         <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Services</h3><div className="mt-5 flex flex-col gap-3 text-sm text-white/60"><Link href="/online-nikah/pakistan">Online Nikah</Link><Link href="/online-marriage/karachi">Online Marriage</Link><Link href="/court-marriage/karachi">Court Marriage</Link><Link href="/#services">All Services</Link><Link href="/nikah">Nikah Guide</Link><Link href="/nikah/marriage-contract">Marriage Contract Explained</Link><Link href="/nikah/simple-nikah-mosque">Simple Nikah</Link></div></div>
         <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Court Marriage Cities</h3><div className="mt-5 flex flex-col gap-3 text-sm text-white/60">{courtMarriageCities.map(([city, href]) => <Link key={href} href={href}>{city}</Link>)}</div></div>
         <div><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Important To Know</h3><p className="mt-5 text-sm leading-7 text-white/55">Islamic Nikah, civil registration and overseas recognition are distinct matters. Requirements vary by jurisdiction and circumstances. This website is not a substitute for case-specific legal advice.</p></div>
       </div>
+      <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-8"><h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7b878]">Online Marriage Cities</h3><div className="mt-5 grid gap-8 text-sm text-white/60 sm:grid-cols-2 lg:grid-cols-4">{marriageByProvince.map(([province, cities]) => <div key={province}><h4 className="text-white/80">{province}</h4><ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">{cities.map(([name, href]) => <li key={href}><Link href={href}>{name}</Link></li>)}</ul></div>)}</div></div>
       <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/35 sm:flex-row sm:justify-between"><span>© 2022 Nikah House. All rights reserved.</span><span>Confidential discussions · Case-specific service</span></div>
     </footer>
   )
